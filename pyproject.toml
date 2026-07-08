@@ -1,0 +1,11 @@
+[project]
+name = "quorum"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["keel-agent"]
+
+[project.scripts]
+quorum = "quorum.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quorum*"]

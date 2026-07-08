@@ -1,0 +1,49 @@
+{
+  "candidates": [
+    {
+      "id": "cand0",
+      "dir": "/var/folders/22/38fk2zqn54j8zz35r34r7lv80000gn/T/quorum_cand0_krpqp_jx"
+    },
+    {
+      "id": "cand1",
+      "dir": "/var/folders/22/38fk2zqn54j8zz35r34r7lv80000gn/T/quorum_cand1_9fnkrbsp"
+    },
+    {
+      "id": "cand2",
+      "dir": "/var/folders/22/38fk2zqn54j8zz35r34r7lv80000gn/T/quorum_cand2_o_y02o_9"
+    }
+  ],
+  "questions": [
+    {
+      "scenario": "python3 -c \"import base64,tr; print(repr(tr.truncate(base64.b64decode('ZWRnZQ==').decode(), 1)))\"",
+      "label": "truncate('edge', 1)",
+      "options": [
+        {
+          "label": "A",
+          "summary": "exit=0 out=\"'\u2026'\"",
+          "key": [
+            0,
+            "'\u2026'",
+            []
+          ],
+          "members": [
+            "cand0",
+            "cand1"
+          ]
+        },
+        {
+          "label": "B",
+          "summary": "exit=0 out=\"'e'\"",
+          "key": [
+            0,
+            "'e'",
+            []
+          ],
+          "members": [
+            "cand2"
+          ]
+        }
+      ]
+    }
+  ]
+}
