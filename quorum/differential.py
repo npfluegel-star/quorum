@@ -44,6 +44,20 @@ def cross_execute(candidates: list, scenarios: list, timeout: int = 60) -> list:
     return results
 
 
+def cross_execute_http(candidates: list, serve_cmd: str, requests: list, timeout: float = 8) -> list:
+    """HTTP variant: start each candidate's server once, issue every request, cluster per request. Each
+    request (a {label, method, path, body?}) becomes a scenario. Downstream analysis is identical."""
+    per_cand = {c.id: behavior.capture_http_batch(c.dir, serve_cmd, requests, timeout) for c in candidates}
+    results = []
+    for req in requests:
+        behs = {cid: per_cand[cid][req["label"]] for cid in per_cand}
+        clusters = defaultdict(list)
+        for cid, b in behs.items():
+            clusters[b.key()].append(cid)
+        results.append(ScenarioResult(req["label"], behs, dict(clusters)))
+    return results
+
+
 @dataclass
 class Consensus:
     results: list                         # all ScenarioResult
