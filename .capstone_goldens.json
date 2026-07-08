@@ -1,0 +1,16 @@
+{
+  "goldens": [
+    {
+      "scenario": "python3 -c \"import base64,tr; print(repr(tr.truncate(base64.b64decode('ZWRnZQ==').decode(), 1)))\"",
+      "expected_key": [
+        0,
+        "'\u2026'",
+        []
+      ],
+      "summary": "exit=0 out=\"'\u2026'\"",
+      "source": "human"
+    }
+  ],
+  "pub": "87a65097ec19005436ec1eac8e6109fb8037e96eb28be576fc38e77d8f288583",
+  "sig": "92ac501c7080a7e776d69db44dbb34adf8b2fa3cb0045cd7c102855849966d8cae7a2fe0ad282bd1063cd50e3ce08721dc79414efc876eb38f18ddb6be04a907"
+}
